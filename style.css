@@ -281,3 +281,8 @@ body.turn { overflow: hidden; }
   body.tab #surface > #sxy { display: none !important; }
   body.tab[data-s=xy] #surface > #sxy { display: block !important; grid-column: 1; grid-row: 2; }
 }
+
+@media (min-width: 761px) {
+  body.tab .brow { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 5px; }
+  body.tab .box { padding-left: 9px; padding-right: 9px; }
+}
