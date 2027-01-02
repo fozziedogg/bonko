@@ -48,7 +48,7 @@ class Bonko extends AudioWorkletProcessor {
     message(d) {
         if (d.stage) this.stage = d.stage;
         if (d.wasm) { this.load(d.wasm, d.state).catch((e) => this.port.postMessage({ error: String(e.message || e) })); return; }
-        if (d.ping !== undefined) { this.port.postMessage({ pong: d.ping }); return; }           if (!this.ready) { this.queue.push(d); return; }
+        if (d.ping !== undefined) { this.port.postMessage({ pong: d.ping }); return; }           this.quietS = 0; this.quietSent = false;           if (!this.ready) { this.queue.push(d); return; }
         if (d.kill) {               this.x.web_kill();
             if (this.held >= 0) { this.x.web_midi(0x80, this.held, 0); this.held = -1; }
             if (this.seq) { this.seq = { ...this.seq, on: false }; this.port.postMessage({ step: -1 }); }
@@ -80,7 +80,10 @@ class Bonko extends AudioWorkletProcessor {
         this.x.web_render(n, this.bpm, this.playing);
         this.busy = (this.busy || 0) + now() - t0;           if (this.blocks % 8 === 0) { const g = +this.get("df_stg"); if (g !== this.stg) { this.stg = g; this.port.postMessage({ stg: g }); } }           if (++this.blocks % 172 === 0) { this.port.postMessage({ load: this.busy / (172 * n / sampleRate * 1000) }); this.busy = 0; }
         const b = new Float32Array(this.x.memory.buffer, this.x.web_out(), 2 * n);
-        for (let i = 0; i < n; i++) { out[0][i] = b[2 * i]; if (out[1]) out[1][i] = b[2 * i + 1]; }
+        let pk = 0;
+        for (let i = 0; i < n; i++) { const l = b[2 * i], r = b[2 * i + 1]; out[0][i] = l; if (out[1]) out[1][i] = r; pk = Math.max(pk, Math.abs(l), Math.abs(r)); }
+                if (pk < 1e-4 && !(this.seq && this.seq.on)) this.quietS = (this.quietS || 0) + n; else { this.quietS = 0; this.quietSent = false; }
+        if (this.quietS > 3 * sampleRate && !this.quietSent) { this.quietSent = true; this.port.postMessage({ quiet: 1 }); }
         return true;
     }
 }
