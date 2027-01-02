@@ -37,8 +37,7 @@ main { padding: 14px 18px; display: grid; grid-template-columns: repeat(auto-fil
 #env { --c: var(--env); } #pulser { --c: var(--puls); } #stages { --c: var(--stg); } #random { --c: var(--rand); } #bay { --c: var(--line); }
 #prwrap > #pulser { flex: 3 1 0; } #prwrap > #random { flex: 1.25 1 0; } #pulser .krow { grid-template-columns: repeat(3, 1fr); } #random .krow { grid-template-columns: 1fr; }
 #outvs > #outvol { flex: 1 1 0; } #outvs > #outspr { flex: 3.2 1 0; } #outvol .krow { grid-template-columns: 1fr; }
-#outspr .krow { grid-template-columns: repeat(3, 1fr); } #outspr .krow:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); }
-#mosc .knob[data-key=fm] { grid-column: 3; }
+#outflt { --c: var(--out); } #outflt h2 .sub { font-weight: 400; color: var(--dim); font-size: 11px; margin-left: 4px; }#mosc .knob[data-key=fm] { grid-column: 3; }
 #modlink { position: relative; z-index: 2; align-self: center; height: 20px; line-height: 18px; margin: -2px 0 -2px; padding: 0 12px; border-radius: 10px; font-size: 11px; font-weight: 600; color: var(--text);
   border: 1px solid var(--mod); background: linear-gradient(90deg, #4fb3ff66 var(--w), #16171c var(--w)); }
 #modlink.off { color: var(--dim); background: #16171c; border-color: var(--line); }
@@ -263,3 +262,10 @@ body.loading #loadingveil { display: flex; }
 @media (max-width: 760px) { #psave { display: none; } }
 @media (min-width: 761px) { #cosc { min-height: 247px; } }
 @media (min-width: 761px) { body.tab2 #dcols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.pin-s { display: flex; align-items: center; gap: 6px; padding-right: 2px; }
+.pin-sn { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pin-sa { flex: 1 0 10px; max-width: 22px; height: 2px; margin-left: auto; position: relative; border-radius: 1px;
+  background: linear-gradient(90deg, transparent, currentColor); opacity: 0.85; }
+.pin-sa::after { content: ""; position: absolute; right: 0; top: 50%; width: 6px; height: 6px; border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor; transform: translateY(-50%) rotate(45deg); border-radius: 1px; }
