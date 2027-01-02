@@ -37,7 +37,10 @@ class Bonko extends AudioWorkletProcessor {
         if (d.stage) this.stage = d.stage;
         if (d.wasm) { this.load(d.wasm, d.state).catch((e) => this.port.postMessage({ error: String(e.message || e) })); return; }
         if (d.ping !== undefined) { this.port.postMessage({ pong: d.ping }); return; }           if (!this.ready) { this.queue.push(d); return; }
-        if (d.kill) this.x.web_kill();
+        if (d.kill) {               this.x.web_kill();
+            if (this.held >= 0) { this.x.web_midi(0x80, this.held, 0); this.held = -1; }
+            if (this.seq) { this.seq = { ...this.seq, on: false }; this.port.postMessage({ step: -1 }); }
+        }
         if (d.midi) this.x.web_midi(d.midi[0], d.midi[1] | 0, d.midi[2] | 0);           for (const [k, v] of d.set || []) this.set(k, v);
         if (d.seq !== undefined) {               const was = this.seq && this.seq.on; this.seq = d.seq;
             if (d.seq && d.seq.on && !was) { this.seqT = 0; this.seqStep = -1; }

@@ -262,3 +262,4 @@ body.loading #loadingveil { display: flex; }
 #pmenu button.danger { color: #ff8a80; }
 @media (max-width: 760px) { #psave { display: none; } }
 @media (min-width: 761px) { #cosc { min-height: 247px; } }
+@media (min-width: 761px) { body.tab2 #dcols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
