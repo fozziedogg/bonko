@@ -157,8 +157,8 @@ body.loading #loadingveil { display: flex; }
   #keysheet > span { display: flex; gap: 8px; align-items: center; width: 100%; }
   #keysheet select, #keysheet button { min-height: 44px; font-size: 15px; } #keysheet select { flex: 1; }
   #keysheet .pick { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 14px; } #keysheet input[type=range] { flex: 1; height: 44px; }
-  #surface > #wave, #surface > #envpic, #surface > #gatepic { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; background: #121317; border-radius: 0; opacity: 1; margin: 0; }
-  body[data-peek=wave] #surface > #wave, body[data-peek=env] #surface > #envpic, body[data-peek=gate] #surface > #gatepic { display: block; }
+  #surface > #wave, #surface > #envpic, #surface > #gatepic, #surface > #pulspic { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; background: #121317; border-radius: 0; opacity: 1; margin: 0; }
+  body[data-peek=wave] #surface > #wave, body[data-peek=env] #surface > #envpic, body[data-peek=gate] #surface > #gatepic, body[data-peek=puls] #surface > #pulspic { display: block; }
 }
 .stage .sub { display: none; }
 [hidden] { display: none !important; } #voice { display: none !important; }
