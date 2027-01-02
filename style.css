@@ -261,7 +261,12 @@ body.loading #loadingveil { display: flex; }
 #pmenu button.danger { color: #ff8a80; }
 @media (max-width: 760px) { #psave { display: none; } }
 @media (min-width: 761px) { #cosc { min-height: 247px; } }
-@media (min-width: 761px) { body.tab2 #dcols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#turnnote { display: none; }
+body.turn #turnnote { display: flex; position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--text); flex-direction: column;
+  align-items: center; justify-content: center; gap: 18px; font-size: 20px; text-align: center; padding: 24px; }
+body.turn #turnnote .ico { width: 64px; height: 92px; border: 3px solid var(--comp); border-radius: 12px; animation: turnme 2.4s ease-in-out infinite; }
+@keyframes turnme { 0%, 30% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
+body.turn { overflow: hidden; }
 
 .pin-s { display: flex; align-items: center; gap: 6px; padding-right: 2px; }
 .pin-sn { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -269,3 +274,10 @@ body.loading #loadingveil { display: flex; }
   background: linear-gradient(90deg, transparent, currentColor); opacity: 0.85; }
 .pin-sa::after { content: ""; position: absolute; right: 0; top: 50%; width: 6px; height: 6px; border-top: 2px solid currentColor;
   border-right: 2px solid currentColor; transform: translateY(-50%) rotate(45deg); border-radius: 1px; }
+
+@media (min-width: 761px) {
+  body.tab #smode [data-s=xy] { display: revert; }
+  body.tab #surface { grid-template-columns: minmax(0, 1fr); }
+  body.tab #surface > #sxy { display: none !important; }
+  body.tab[data-s=xy] #surface > #sxy { display: block !important; grid-column: 1; grid-row: 2; }
+}
