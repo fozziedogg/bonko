@@ -284,5 +284,5 @@ body.turn { overflow: hidden; }
 
 @media (min-width: 761px) {
   body.tab .brow { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 5px; }
-  body.tab .box { padding-left: 9px; padding-right: 9px; }
+  body.tab #gate1 .brow { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 4px; }  body.tab .box { padding-left: 9px; padding-right: 9px; }
 }
