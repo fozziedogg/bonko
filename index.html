@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>BONKO</title>
+<link rel="stylesheet" href="style.css?v=1798894915">
+</head>
+<body>
+<header>
+  <h1>BONKO</h1>
+  <label class="pick">Sound <select id="preset"></select></label><button id="psave" title="Save this sound, or export the presets">Save</button>
+  <div id="voice" class="seg nophone" role="radiogroup" aria-label="Voice"></div>
+  <button id="pvoice" title="The voice: tap for the other"></button>
+  <span id="ptempo"></span><span id="plevel"></span>
+  <label class="pick nophone">MIDI in <select id="midiin"><option value="all">All inputs</option></select></label>
+  <label class="pick" hidden>Tempo <input id="bpm" type="number" min="40" max="300" value="120"></label>
+  <button id="kill" title="Silence everything (Esc)">Kill</button>
+  <span id="load" title="How busy the audio engine is: over 100 % and notes wait"></span>
+  <span id="msg" aria-live="polite"></span>
+</header>
+<nav id="ctabs" class="phone"><button data-c="osc">Osc</button><button data-c="shape">Shape</button><button data-c="mod">Mod</button><button data-c="patch">Patch</button><button data-c="out">Out</button></nav>
+<main id="soundview">
+  <div class="arrow nophone" id="a1">→</div><div class="arrow nophone" id="a2">→</div><div class="arrow nophone" id="a3">→</div>
+  <h2 class="row nophone" id="modhead">Modulation <small>Shapes that move things: patch them in the patch bay</small></h2>
+  <div class="tcol" id="col-osc"><h3 class="ctitle">Osc</h3>
+    <section id="cosc" class="box"><h2>Complex oscillator</h2><canvas id="wave" width="240" height="60"></canvas><div class="ctl"></div></section>
+    <div id="modlink"></div>
+    <section id="mosc" class="box"><h2>Modulation oscillator</h2><div class="ctl"></div></section>
+    <section id="keys" class="box"><h2>Keys</h2><div class="ctl"></div></section>
+  </div>
+  <div class="tcol" id="col-shape"><h3 class="ctitle">Shape</h3>
+    <section id="env" class="box"><h2>Envelope</h2><canvas id="envpic" width="260" height="70"></canvas><div class="ctl"></div></section>
+    <section id="gate1" class="box"><h2>Gates</h2><div class="ctl"></div></section>
+    <section id="gate2" class="box" hidden><h2>Gate 2</h2><div class="ctl"></div></section>
+  </div>
+  <div class="tcol" id="col-mod"><h3 class="ctitle">Mod</h3>
+    <section id="stages" class="box"><h2>Stages</h2><div id="stagebars"></div><div class="ctl"></div></section>
+    <div id="prwrap" class="duo">
+      <section id="pulser" class="box"><h2>Pulser</h2><div class="ctl"></div></section>
+      <section id="random" class="box"><h2>Random</h2><div class="ctl"></div></section>
+    </div>
+  </div>
+  <div class="tcol" id="col-patch"><h3 class="ctitle">Patch</h3>
+    <section id="bay" class="box"><h2>Patch bay</h2><div id="matrix"></div></section>
+  </div>
+  <div class="tcol" id="col-out"><h3 class="ctitle">Out</h3>
+    <div id="outstack">
+      <div id="outvs" class="duo">
+        <section class="box" id="outvol"><h2>Volume</h2><div class="ctl"></div></section>
+        <section class="box" id="outspr"><h2>Reverb</h2><div class="ctl"></div></section>
+      </div>
+      <section id="out" class="box"><h2>Delay</h2><div class="ctl"></div></section>
+    </div>
+  </div>
+</main>
+<section id="surface">
+  <div class="sbar">
+    <div id="smode" class="seg"><button data-s="steps">Steps</button><button data-s="kbd" class="nophone">Keyboard</button><button data-s="pads" class="phone">Pads</button><button data-s="xy" class="phone">XY</button></div>
+    <button id="play" title="Play the steps">▶</button>
+    <button id="dice" title="A new pattern">🎲</button>
+    <button id="keybtn" class="phone" aria-expanded="false" title="Key, scale, octave, note length"></button>
+    <span class="padopts2"><select id="root" aria-label="Key"></select><select id="scale" aria-label="Scale"></select><button id="poctdn" aria-label="Octave down">−</button><span id="poct"></span><button id="poctup" aria-label="Octave up">+</button></span>
+    <span class="stepopts"><button id="clear">Clear</button><input id="bpm2" type="number" min="40" max="300" value="120" aria-label="Tempo" hidden><label class="pick">Len <input id="gate" type="range" min="10" max="100" value="50" aria-label="Note length"></label></span>
+  </div>
+  <div id="keysheet"></div>
+  <div id="pads"></div>
+  <div id="steps"></div>
+  <div id="sxy" class="xy" data-xy></div>
+  <div id="kbd" class="nophone">
+    <p class="khint">Your computer keys: A W S E D F T G Y H U J K O L P ; play, Z / X octave. Click lower on a key to play it harder</p>
+    <div class="kbdbar"><button id="octdn">Octave −</button><span id="oct"></span><button id="octup">Octave +</button>
+      <label class="pick">Key velocity <input id="kvel" type="range" min="1" max="127" value="100"></label>
+      <label class="pick">Wheel <input id="wheel" type="range" min="0" max="127" value="0"></label></div>
+    <div id="piano"></div>
+  </div>
+</section>
+
+<footer><p>BONKO is one of the synths inside seque, a sequencer for Ableton Move. This page runs the same engine, compiled to WebAssembly. Nothing you play leaves your computer.</p></footer>
+<div id="loadingveil">Loading BONKO…</div>
+<script type="module" src="app.mjs?v=1798894915"></script>
+</body>
+</html>
