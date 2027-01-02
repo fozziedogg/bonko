@@ -1,9 +1,21 @@
 
 
+function seqOrder(steps, lo, hi, order) {
+    const n = steps.length; lo = Math.max(0, Math.min(n - 1, lo | 0)); hi = Math.max(lo, Math.min(n - 1, hi ?? n - 1));
+    const idx = []; for (let i = lo; i <= hi; i++) idx.push(i);
+    if (order === "rev") return idx.reverse();
+    if (order === "bounce") return idx.length < 3 ? idx : idx.concat(idx.slice(1, -1).reverse());
+    if (order === "up" || order === "down") {
+        const on = idx.filter((i) => steps[i].on); if (!on.length) return idx;
+        on.sort((a, b) => (steps[a].note - steps[b].note) || a - b); return order === "down" ? on.reverse() : on;
+    }
+    return idx;
+}
+
 class Bonko extends AudioWorkletProcessor {
     constructor() {
         super();
-        this.seq = null; this.seqT = 0; this.seqStep = -1; this.held = -1; this.offIn = 0;           this.queue = []; this.playing = 0; this.bpm = 120; this.step = -1; this.blocks = 0;
+        this.seq = null; this.seqT = 0; this.seqStep = -1; this.seqPos = -1; this.held = -1; this.offIn = 0;           this.queue = []; this.playing = 0; this.bpm = 120; this.step = -1; this.blocks = 0;
         this.port.onmessage = (e) => this.message(e.data);
     }
     put(ptr, s) {
@@ -43,7 +55,7 @@ class Bonko extends AudioWorkletProcessor {
         }
         if (d.midi) this.x.web_midi(d.midi[0], d.midi[1] | 0, d.midi[2] | 0);           for (const [k, v] of d.set || []) this.set(k, v);
         if (d.seq !== undefined) {               const was = this.seq && this.seq.on; this.seq = d.seq;
-            if (d.seq && d.seq.on && !was) { this.seqT = 0; this.seqStep = -1; }
+            if (d.seq && d.seq.on && !was) { this.seqT = 0; this.seqStep = -1; this.seqPos = -1; }
             if ((!d.seq || !d.seq.on) && this.held >= 0) { this.x.web_midi(0x80, this.held, 0); this.held = -1; }
             if (!d.seq || !d.seq.on) this.port.postMessage({ step: -1 });
         }
@@ -54,7 +66,9 @@ class Bonko extends AudioWorkletProcessor {
         const n = out[0].length;
         if (this.seq && this.seq.on && this.seq.steps.length) {               const q = this.seq, each = sampleRate * 60 / q.bpm / 4;
             if (this.seqT <= 0) {
-                this.seqStep = (this.seqStep + 1) % q.steps.length; const s = q.steps[this.seqStep];
+                const list = seqOrder(q.steps, q.lo ?? 0, q.hi ?? q.steps.length - 1, q.order);
+                if (q.order === "rand") { let r = list[Math.floor(Math.random() * list.length)]; if (list.length > 1 && r === this.seqStep) r = list[(list.indexOf(r) + 1) % list.length]; this.seqStep = r; }                   else { this.seqPos = (this.seqPos + 1) % list.length; this.seqStep = list[this.seqPos]; }
+                const s = q.steps[this.seqStep];
                 if (this.held >= 0) { this.x.web_midi(0x80, this.held, 0); this.held = -1; }
                 if (s.on) { this.x.web_midi(0x90, s.note, s.vel); this.held = s.note; this.offIn = each * q.gate; }
                 this.seqT += each; this.port.postMessage({ step: this.seqStep });
